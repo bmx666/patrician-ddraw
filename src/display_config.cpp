@@ -99,7 +99,7 @@ bool sgl::display_config(HWND window, const std::filesystem::path& path, Display
         std::ifstream file(path, std::ios::binary);
         if (!file) { error = "Cannot read high_res.ini"; return false; }
         bool in_display = false, has_width = false, has_height = false, has_mode = false, has_max_fps = false,
-            has_show_fps = false, has_vsync = false;
+            has_show_fps = false, has_vsync = false, has_exact_blend = false;
         std::string line;
         unsigned line_number = 0;
         // A 0/1 setting given once.
@@ -142,6 +142,9 @@ bool sgl::display_config(HWND window, const std::filesystem::path& path, Display
                 continue;
             } else if (equal_ascii(key, "vsync")) {
                 if (!read_flag(value, has_vsync, selected.vsync, "vsync")) return false;
+                continue;
+            } else if (equal_ascii(key, "exact_blend")) {
+                if (!read_flag(value, has_exact_blend, selected.exact_blend, "exact_blend")) return false;
                 continue;
             } else if (equal_ascii(key, "max_fps")) {
                 if (has_max_fps) { error = "high_res.ini line " + std::to_string(line_number) + ": duplicate setting"; return false; }

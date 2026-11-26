@@ -50,6 +50,10 @@ public:
     DisplayMode display_mode() const noexcept;
     std::optional<unsigned> max_fps() const noexcept;
     HRESULT present(void* id, const DecodedImage& image) noexcept;
+    // Exact blending (the default) copies the target under translucent draws and reproduces the original integer
+    // formulas; otherwise hardware blend states combine the draws with the target without the copies. open_screen
+    // applies the [display] exact_blend setting.
+    void set_exact_blend(bool exact) noexcept;
 
 private:
     struct Surface {
@@ -127,6 +131,7 @@ private:
     std::vector<std::uint32_t> layer_cells_;
     UINT layer_grid_columns_ = 0;
     UINT layer_grid_rows_ = 0;
+    bool exact_blend_ = true;
 };
 
 }

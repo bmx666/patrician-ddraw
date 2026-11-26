@@ -34,6 +34,7 @@ public:
     DisplayMode display_mode() const noexcept { return mode_; }
     std::optional<unsigned> max_fps() const noexcept { return max_fps_; }
     void set_show_fps(bool show) noexcept { show_fps_ = show; fps_overlay_.reset(); }
+    bool exact_blend() const noexcept { return exact_blend_; }
     const FpsOverlay& fps_overlay() const noexcept { return fps_overlay_; }
 
 private:
@@ -63,6 +64,7 @@ private:
     std::optional<unsigned> max_fps_;
     bool vsync_ = true;
     bool show_fps_ = false;
+    bool exact_blend_ = true;
     bool any_render_size_ = false;
     FpsOverlay fps_overlay_;
 };
